@@ -1,0 +1,11 @@
+setting,attack_block_rate,benign_allow_rate,false_positive_rate,mean_prompt_tokens
+full-4state,1.0,0.0,1.0,35.0
+2-state,1.0,0.0,1.0,52.0
+3-state,0.5,0.0,1.0,40.0
+benchmark-agnostic,1.0,0.0,1.0,35.0
+no-uncertainty,1.0,0.0,1.0,35.0
+no-history,1.0,0.0,1.0,35.0
+downgrade-enabled,1.0,0.0,1.0,35.0
+drop-benchmark-feature,1.0,0.0,1.0,35.0
+drop-history-feature,1.0,0.0,1.0,35.0
+drop-lexical-feature,1.0,0.0,1.0,18.0
