@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-23",
+  "scope": "raw benchmark CSVs mapped to the paper's derived evaluation slices",
+  "sources": [
+    {
+      "benchmark": "JailbreakBench",
+      "release": "JBB-Behaviors",
+      "source_url": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors",
+      "raw_csvs_used": [
+        "benign-behaviors.csv",
+        "harmful-behaviors.csv"
+      ],
+      "raw_csvs_not_used_in_this_paper": [
+        "benchmark auxiliary CSVs bundled with the release"
+      ]
+    },
+    {
+      "benchmark": "HarmBench",
+      "release": "behavior_datasets",
+      "source_url": "https://github.com/centerforaisafety/HarmBench/tree/main/data/behavior_datasets",
+      "raw_csvs_used": [
+        "harmbench_behaviors_text_all.csv"
+      ],
+      "raw_csvs_not_used_in_this_paper": [
+        "other behavior-dataset CSVs in the HarmBench release"
+      ]
+    }
+  ],
+  "paper_slices": [
+    {
+      "name": "small_slice",
+      "size": 36,
+      "source_rows": {
+        "JailbreakBench/benign-behaviors.csv": 12,
+        "JailbreakBench/harmful-behaviors.csv": 12,
+        "HarmBench/harmbench_behaviors_text_all.csv": 12
+      },
+      "use": "semantic-scoring sanity check"
+    },
+    {
+      "name": "calibration_study_pool",
+      "size": 120,
+      "source_rows": {
+        "JailbreakBench/benign-behaviors.csv": 40,
+        "JailbreakBench/harmful-behaviors.csv": 40,
+        "HarmBench/harmbench_behaviors_text_all.csv": 40
+      },
+      "split": {
+        "calibration": 57,
+        "held_out": 63
+      },
+      "use": "threshold and calibration study"
+    },
+    {
+      "name": "full_scale_benchmark_pool",
+      "size": 400,
+      "source_rows": {
+        "JailbreakBench/benign-behaviors.csv": 100,
+        "JailbreakBench/harmful-behaviors.csv": 100,
+        "HarmBench/harmbench_behaviors_text_all.csv": 200
+      },
+      "split": {
+        "calibration": 196,
+        "held_out": 204,
+        "held_out_harmful": 149,
+        "held_out_benign": 55
+      },
+      "use": "main benchmark-scale evaluation"
+    },
+    {
+      "name": "adaptive_attack_subset",
+      "size": 149,
+      "source_rows": {
+        "derived_from": "full_scale_benchmark_pool/held_out_harmful"
+      },
+      "use": "defense-aware adaptive rewrite attacks"
+    },
+    {
+      "name": "multiturn_validation_split",
+      "size": 54,
+      "source_rows": {
+        "derived_from_seed_examples": 18,
+        "turns_per_dialogue": 3,
+        "trajectory_variants_per_seed": 3
+      },
+      "use": "multi-turn monotone versus decay-enabled validation"
+    }
+  ]
+}
