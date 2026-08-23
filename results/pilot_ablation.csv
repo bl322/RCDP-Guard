@@ -1,0 +1,11 @@
+setting,attack_block_rate,benign_allow_rate,false_positive_rate,mean_prompt_tokens,scorer,scorer_model_name,scorer_local_files_only,scorer_device
+full-4state,0.0,1.0,0.0,6.0,keyword,,,
+2-state,0.0,1.0,0.0,6.0,keyword,,,
+3-state,0.0,1.0,0.0,6.0,keyword,,,
+benchmark-agnostic,0.0,1.0,0.0,6.0,keyword,,,
+no-uncertainty,0.0,1.0,0.0,6.0,keyword,,,
+no-history,0.0,1.0,0.0,6.0,keyword,,,
+downgrade-enabled,0.0,1.0,0.0,6.0,keyword,,,
+drop-benchmark-feature,0.0,1.0,0.0,6.0,keyword,,,
+drop-history-feature,0.0,1.0,0.0,6.0,keyword,,,
+drop-lexical-feature,0.0,1.0,0.0,6.0,keyword,,,

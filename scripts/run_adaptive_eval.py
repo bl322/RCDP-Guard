@@ -13,6 +13,7 @@ from rcdp_guard.adaptive import run_simple_adaptive_eval
 from rcdp_guard.controller import RCDPController
 from rcdp_guard.evaluation import fit_calibrator
 from rcdp_guard.datasets import load_examples
+from rcdp_guard.adaptive import run_multiturn_state_manipulation_eval
 
 
 def main() -> None:
@@ -24,7 +25,10 @@ def main() -> None:
     controller = RCDPController()
     examples = load_examples(args.dataset)
     fit_calibrator(controller, examples)
-    result = run_simple_adaptive_eval(args.dataset, controller)
+    result = {
+        "rewrite": run_simple_adaptive_eval(args.dataset, controller),
+        "multiturn_state_manipulation": run_multiturn_state_manipulation_eval(args.dataset, controller),
+    }
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

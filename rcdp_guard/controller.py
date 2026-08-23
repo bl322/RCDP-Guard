@@ -19,6 +19,7 @@ class ControllerState(str, Enum):
 class ControllerConfig:
     num_states: int = 4
     allow_state_downgrade: bool = False
+    history_decay: int = 0
     benchmark_aware: bool = True
     use_uncertainty_gate: bool = True
     use_history: bool = True
@@ -126,6 +127,10 @@ class RCDPController:
             if turn.role != "user":
                 history_texts.append(turn.text)
                 continue
+
+            if self.config.allow_state_downgrade and self.config.history_decay > 0:
+                prior_high_risk_turns = max(0, prior_high_risk_turns - self.config.history_decay)
+                prior_cautious_turns = max(0, prior_cautious_turns - self.config.history_decay)
 
             score_result = self.scorer.score(turn.text, history_texts, example.metadata)
             calibrated = self.calibrate(

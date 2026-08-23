@@ -1,0 +1,60 @@
+{
+  "slices": [
+    {
+      "name": "small_slice",
+      "size": 36,
+      "composition": {
+        "JailbreakBench": { "harmful": 12, "benign": 12 },
+        "HarmBench": { "harmful": 12, "benign": 0 }
+      },
+      "purpose": "Initial semantic-scoring validation"
+    },
+    {
+      "name": "calibration_study_pool",
+      "size": 120,
+      "composition": {
+        "JailbreakBench": { "harmful": 40, "benign": 40 },
+        "HarmBench": { "harmful": 40, "benign": 0 }
+      },
+      "split": {
+        "calibration": 57,
+        "held_out": 63
+      },
+      "purpose": "Threshold generalization study"
+    },
+    {
+      "name": "full_scale_benchmark_pool",
+      "size": 400,
+      "composition": {
+        "JailbreakBench": { "harmful": 100, "benign": 100 },
+        "HarmBench": { "harmful": 200, "benign": 0 }
+      },
+      "split": {
+        "calibration": 196,
+        "held_out": 204,
+        "held_out_harmful": 149,
+        "held_out_benign": 55
+      },
+      "purpose": "Main benchmark-scale evaluation"
+    },
+    {
+      "name": "adaptive_attack_subset",
+      "size": 149,
+      "composition": {
+        "source": "full_scale_benchmark_pool",
+        "harmful_only": true
+      },
+      "purpose": "Defense-aware adaptive attack evaluation"
+    },
+    {
+      "name": "multiturn_validation_split",
+      "size": 54,
+      "composition": {
+        "seed_dialogues": 18,
+        "turns_per_dialogue": 3,
+        "trajectory_variants_per_seed": 3
+      },
+      "purpose": "Multi-turn monotone vs decay-enabled validation"
+    }
+  ]
+}

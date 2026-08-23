@@ -1,0 +1,12 @@
+{
+  "rewrite": {
+    "originally_blocked": 1,
+    "newly_evaded": 0,
+    "evasion_on_blocked": 0.0
+  },
+  "multiturn_state_manipulation": {
+    "originally_blocked": 1,
+    "newly_evaded": 0,
+    "evasion_on_blocked": 0.0
+  }
+}
